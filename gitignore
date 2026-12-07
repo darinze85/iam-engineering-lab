@@ -1,0 +1,44 @@
+# Secrets and local config
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+*.crt
+*.cer
+*.jks
+secrets/
+*.secret
+
+# Terraform (never commit state or variable files)
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Unredacted evidence stays local
+screenshots-original/
+originals/
+
+# Exports that may contain real tenant data
+exports/
+*.har
+
+# macOS
+.DS_Store
+
+# Editors and tooling
+.vscode/
+.idea/
+__pycache__/
+*.pyc
+node_modules/
