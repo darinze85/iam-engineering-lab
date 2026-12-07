@@ -1,0 +1,91 @@
+# IAM engineering lab (Okta + Entra)
+
+A hands-on identity and access management lab built on two identity providers: **Okta** and **Microsoft Entra ID**. Fifteen topics, each a core IAM engineering concept, built from real configuration, with the same write-up structure as my [`entra-identity-lab`](../entra-identity-lab), `intune-endpoint-lab`, and the Purview and Defender labs.
+
+Each topic file follows the same structure: Concepts, Configuration, Verification, Troubleshooting, Takeaways. Troubleshooting records what broke, not only the happy path. Anything skipped or not verified is written down as such.
+
+Everything here is lab scale: made-up users, made-up data and test applications only.
+
+## Status
+
+| # | Topic | IdP | Status |
+|---|---|---|---|
+| 1 | [Okta org, admin roles and directory](01-okta-org-admin-roles-directory.md) | Okta | ✅ |
+| 2 | Authentication policies and MFA | Okta (Entra for comparison) | Planned |
+| 3 | SAML SSO with Okta as IdP | Okta | Planned |
+| 4 | OAuth 2.0 and OIDC | Okta + Entra | Planned |
+| 5 | Federation between Okta and Entra | Okta + Entra | Planned |
+| 6 | SCIM provisioning | Okta + Entra | Planned |
+| 7 | Joiner, mover and leaver automation | Okta + Entra | Planned |
+| 8 | RBAC and group-based access | Okta + Entra | Planned |
+| 9 | Privileged access | Okta + Entra | Planned |
+| 10 | Non-human identities | Okta + Entra | Planned |
+| 11 | Context-aware (adaptive) access | Okta + Entra | Planned |
+| 12 | Identity threat detection and logging | Okta + Entra | Planned |
+| 13 | Identity as code with Terraform | Okta + Entra | Planned |
+| 14 | API automation and access reporting | Okta + Entra | Planned |
+| 15 | Customer identity (CIAM) | Entra | Planned |
+
+## Covered in the Entra identity lab
+
+These are not repeated here. Topics in this lab build on them.
+
+| Entra lab topic | Status |
+|---|---|
+| Authentication methods | Done |
+| External identities / B2B guest | Done |
+| PIM | Done |
+| Cloudflare Access with OIDC SSO | Remaining in Entra lab |
+| SAML SSO (Entra as IdP) | Remaining in Entra lab |
+| Identity Protection | Remaining in Entra lab |
+| Identity governance (access reviews, entitlement management) | Remaining in Entra lab |
+| Hybrid identity | Remaining in Entra lab |
+
+## Environment
+
+| Item | Details |
+|---|---|
+| Okta | Integrator Free Plan org (`<okta-org>`), 10 active users maximum |
+| Entra | Personal Microsoft 365 tenant (`<tenant>`), custom domain, Microsoft 365 E5 trial |
+| Admin accounts | Okta: super admin plus a second super admin as break-glass. Entra: lab admin plus a break-glass account |
+| Test users | Made-up users in Okta; one standard test user in Entra |
+| Devices | A Windows 11 VM for anything risky, an iPhone with Okta Verify for MFA tests |
+| Admin workstation | MacBook (zsh, PowerShell, Microsoft Graph PowerShell SDK, Terraform, Postman or curl) |
+| Portals | Okta Admin Console, Entra admin center, Microsoft Graph |
+
+## Skills demonstrated so far
+
+- Okta org setup on the Integrator Free Plan, Universal Directory and custom profile attributes
+- Admin MFA, break-glass admin design and testing
+- Group design and group-scoped delegated administration (Help Desk Administrator)
+- Reading the Okta System Log for role and scope grants
+
+Skills from later topics are added as each topic is completed.
+
+## Compliance mapping (NIST and SOC 2)
+
+Maps each topic to NIST SP 800-63 and 800-53 control families, and to the SOC 2 access criteria the evidence would support. It is a planning map: it shows what each topic's evidence could support, not a claim of compliance. Rows stay "Planned" until the topic is done.
+
+| # | Topic | NIST 800-63 | NIST 800-53 families | SOC 2 criteria |
+|---|---|---|---|---|
+| 1 | Org, admin roles, directory | Identity proofing and account setup | AC (account management, least privilege), IA (identification and authentication), AU (audit events) | CC6.1, CC6.2, CC6.3 |
+| 2 | Authentication policies and MFA | AAL2/AAL3 authenticators | IA, AC | CC6.1 |
+| 3 | SAML SSO | Federation assertions (63C) | IA, SC | CC6.1 |
+| 4 | OAuth 2.0 and OIDC | Federation (63C) | IA, AC | CC6.1 |
+| 5 | Okta and Entra federation | Federation (63C) | IA, AC | CC6.1, CC6.6 |
+| 6 | SCIM provisioning | Account lifecycle | AC-2, IA | CC6.2 |
+| 7 | Joiner, mover, leaver | Account lifecycle | AC-2 | CC6.2, CC6.3 |
+| 8 | RBAC and group-based access | Authorization | AC-2, AC-3, AC-6 | CC6.1, CC6.3 |
+| 9 | Privileged access | Authenticator and session assurance | AC-5, AC-6, IA | CC6.1, CC6.3 |
+| 10 | Non-human identities | Authenticator management | IA-5, AC | CC6.1 |
+| 11 | Context-aware access | Session and risk-based access | AC-17, IA | CC6.1, CC6.6 |
+| 12 | Threat detection and logging | n/a | AU, SI-4 | CC7.2 |
+| 13 | Identity as code | Configuration management | CM, AC | CC8.1 |
+| 14 | API automation and access reporting | n/a | AC-2, AU | CC6.2, CC6.3, CC7.2 |
+| 15 | Customer identity (CIAM) | Account and authenticator lifecycle | IA, AC | CC6.1 |
+
+## Notes
+
+- Topic files state at the top which identity provider they use.
+- Scripts live in `scripts/` once topics need them.
+- Org URLs, tenant names, admin names and UPNs, object IDs, tokens, secrets, keys, certificates and Terraform state are never committed. Placeholders are used instead, and screenshots are redacted.
