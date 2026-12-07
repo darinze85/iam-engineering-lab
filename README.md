@@ -11,7 +11,7 @@ Everything here is lab scale: made-up users, made-up data and test applications 
 | # | Topic | IdP | Status |
 |---|---|---|---|
 | 1 | [Okta org, admin roles and directory](01-okta-org-admin-roles-directory.md) | Okta | ✅ |
-| 2 | Authentication policies and MFA | Okta (Entra for comparison) | Planned |
+| 2 | [Authentication policies and MFA](02-authentication-policies-and-mfa.md) | Okta (Entra for comparison) | ✅ |
 | 3 | SAML SSO with Okta as IdP | Okta | Planned |
 | 4 | OAuth 2.0 and OIDC | Okta + Entra | Planned |
 | 5 | Federation between Okta and Entra | Okta + Entra | Planned |
@@ -59,6 +59,8 @@ These are not repeated here. Topics in this lab build on them.
 - Admin MFA, break-glass admin design and testing
 - Group design and group-scoped delegated administration (Help Desk Administrator)
 - Reading the Okta System Log for role and scope grants
+- Okta password, authenticator enrollment and app sign-in policies, including rules, priority and the Default Policy
+- Per-app sign-in policy with a phishing-resistant requirement and re-authentication on every sign-in, proven with System Log evidence
 
 Skills from later topics are added as each topic is completed.
 
