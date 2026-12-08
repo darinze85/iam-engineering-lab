@@ -144,7 +144,6 @@ The two Priya events show Okta logs the role and the scope separately:
 
 ### Skipped or not recorded
 
-- The end-of-topic quiz was skipped by choice.
 - Enrollment tab (default enrollment policy): not reviewed in detail, so I make no claim about which authenticators are required. Topic 2 covers it.
 - Where the break-glass passkey is stored: not recorded.
 - Okta Verify for both admin accounts is enrolled on the same iPhone, so the phone is a shared dependency and the passkey is the independent fallback. That is a lab limitation. In production the break-glass account would use a separate hardware key.

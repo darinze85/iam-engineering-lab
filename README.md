@@ -12,7 +12,7 @@ Everything here is lab scale: made-up users, made-up data and test applications 
 |---|---|---|---|
 | 1 | [Okta org, admin roles and directory](01-okta-org-admin-roles-directory.md) | Okta | ✅ |
 | 2 | [Authentication policies and MFA](02-authentication-policies-and-mfa.md) | Okta (Entra for comparison) | ✅ |
-| 3 | SAML SSO with Okta as IdP | Okta | Planned |
+| 3 | [SAML SSO with Okta as IdP](03-saml-sso-with-okta.md) | Okta | ✅ |
 | 4 | OAuth 2.0 and OIDC | Okta + Entra | Planned |
 | 5 | Federation between Okta and Entra | Okta + Entra | Planned |
 | 6 | SCIM provisioning | Okta + Entra | Planned |
@@ -61,6 +61,7 @@ These are not repeated here. Topics in this lab build on them.
 - Reading the Okta System Log for role and scope grants
 - Okta password, authenticator enrollment and app sign-in policies, including rules, priority and the Default Policy
 - Per-app sign-in policy with a phishing-resistant requirement and re-authentication on every sign-in, proven with System Log evidence
+- Okta SAML 2.0 app federated to a third-party service provider, assertion read in the preview and as raw XML, with the audience and ACS address deliberately broken and fixed
 
 Skills from later topics are added as each topic is completed.
 

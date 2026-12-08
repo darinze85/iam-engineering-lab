@@ -189,7 +189,6 @@ The same session was allowed into the Okta Dashboard without a prompt and challe
 
 ### Skipped or not recorded
 
-- The end-of-topic quiz was skipped by choice.
 - Omar's Okta Verify enrollment was left unfinished by choice. My iPhone already holds Okta Verify for the admin, break-glass and Priya accounts, so it accepts several users from the same org.
 - Options on the enrollment rule screen, the Default Policy's Disabled list and whether breached credentials protection was default: not recorded.
 - Which authenticators Priya had enrolled before the test: not checked. The log shows she passed with an iCloud Keychain passkey.
