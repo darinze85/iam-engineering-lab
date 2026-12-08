@@ -14,7 +14,7 @@ Everything here is lab scale: made-up users, made-up data and test applications 
 | 2 | [Authentication policies and MFA](02-authentication-policies-and-mfa.md) | Okta (Entra for comparison) | ✅ |
 | 3 | [SAML SSO with Okta as IdP](03-saml-sso-with-okta.md) | Okta | ✅ |
 | 4 | [OAuth 2.0 and OIDC](04-oauth-2-and-oidc.md) | Okta + Entra | ✅ |
-| 5 | Federation between Okta and Entra | Okta + Entra | Planned |
+| 5 | [Federation between Okta and Entra](05-federation-okta-entra.md) | Okta + Entra | ✅ (inbound only) |
 | 6 | SCIM provisioning | Okta + Entra | Planned |
 | 7 | Joiner, mover and leaver automation | Okta + Entra | Planned |
 | 8 | RBAC and group-based access | Okta + Entra | Planned |
@@ -65,6 +65,9 @@ These are not repeated here. Topics in this lab build on them.
 - OAuth 2.0 authorization code flow with PKCE and OpenID Connect on Okta and Entra ID, run by hand with curl: state and nonce checks, token exchange, and decoding of ID and access tokens
 - Okta custom authorization server access policies and rules, a custom scope and a scope-bound custom claim, and diagnosing `no_matching_policy` from the System Log
 - Entra client credentials with `.default`, and a recorded Okta client-credentials limitation (licensing)
+- Entra ID as an OpenID Connect identity provider in Okta, with account linking limited to one group and admins excluded, and a routing rule scoped to one user
+- Diagnosing failed federated sign-ins from the Okta System Log (token exchange 401, empty username transform, expired-password state)
+- Okta as the identity provider for an Entra guest: researched and recorded as blocked (no second domain), not built
 
 Skills from later topics are added as each topic is completed.
 
