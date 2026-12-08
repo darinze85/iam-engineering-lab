@@ -13,7 +13,7 @@ Everything here is lab scale: made-up users, made-up data and test applications 
 | 1 | [Okta org, admin roles and directory](01-okta-org-admin-roles-directory.md) | Okta | ✅ |
 | 2 | [Authentication policies and MFA](02-authentication-policies-and-mfa.md) | Okta (Entra for comparison) | ✅ |
 | 3 | [SAML SSO with Okta as IdP](03-saml-sso-with-okta.md) | Okta | ✅ |
-| 4 | OAuth 2.0 and OIDC | Okta + Entra | Planned |
+| 4 | [OAuth 2.0 and OIDC](04-oauth-2-and-oidc.md) | Okta + Entra | ✅ |
 | 5 | Federation between Okta and Entra | Okta + Entra | Planned |
 | 6 | SCIM provisioning | Okta + Entra | Planned |
 | 7 | Joiner, mover and leaver automation | Okta + Entra | Planned |
@@ -62,6 +62,9 @@ These are not repeated here. Topics in this lab build on them.
 - Okta password, authenticator enrollment and app sign-in policies, including rules, priority and the Default Policy
 - Per-app sign-in policy with a phishing-resistant requirement and re-authentication on every sign-in, proven with System Log evidence
 - Okta SAML 2.0 app federated to a third-party service provider, assertion read in the preview and as raw XML, with the audience and ACS address deliberately broken and fixed
+- OAuth 2.0 authorization code flow with PKCE and OpenID Connect on Okta and Entra ID, run by hand with curl: state and nonce checks, token exchange, and decoding of ID and access tokens
+- Okta custom authorization server access policies and rules, a custom scope and a scope-bound custom claim, and diagnosing `no_matching_policy` from the System Log
+- Entra client credentials with `.default`, and a recorded Okta client-credentials limitation (licensing)
 
 Skills from later topics are added as each topic is completed.
 
