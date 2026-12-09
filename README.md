@@ -16,7 +16,7 @@ Everything here is lab scale: made-up users, made-up data and test applications 
 | 4 | [OAuth 2.0 and OIDC](04-oauth-2-and-oidc.md) | Okta + Entra | ✅ |
 | 5 | [Federation between Okta and Entra](05-federation-okta-entra.md) | Okta + Entra | ✅ (inbound only) |
 | 6 | [SCIM provisioning](06-scim-provisioning.md) | Okta + Entra | ✅ |
-| 7 | Joiner, mover and leaver automation | Okta + Entra | Planned |
+| 7 | [Joiner, mover and leaver automation](07-joiner-mover-leaver.md) | Okta + Entra | ✅ |
 | 8 | RBAC and group-based access | Okta + Entra | Planned |
 | 9 | Privileged access | Okta + Entra | Planned |
 | 10 | Non-human identities | Okta + Entra | Planned |
@@ -71,6 +71,11 @@ These are not repeated here. Topics in this lab build on them.
 - SCIM 2.0 provisioning from Okta and Entra ID to a test endpoint behind a Cloudflare named tunnel: user create, update and disable and group push on both, with the request each sends compared from the endpoint's request log (the endpoint script was written by Claude and run by me)
 - Reading the request log to separate what each portal reports from what was actually sent (Okta full `PUT` versus Entra single-attribute `PATCH`, boolean versus string `active`)
 - Recorded unresolved behavior: Okta sending a `password` with Sync Password off, and a deprovisioned user staying in the group on the endpoint
+- Okta group rules driving a joiner (added while Staged) and a mover (department change moved the user between groups), and the suspend and deactivate leaver states read from the System Log
+- Found that deactivating an Okta user left the group membership in place, then built one Okta Workflows flow (User Deactivated, Remove User from Group) and confirmed the removal in the System Log
+- Entra API-driven inbound provisioning: a CSV as the HR source uploaded with Microsoft's sample `CSV2SCIM.ps1` using certificate authentication, with create, update and skipped (`RedundantExport`) results read from the provisioning logs
+- A leaver script (disable the account, revoke sign-in sessions) via Microsoft Graph, written by Claude and run by me, with the result checked in the audit log
+- Diagnosed a misleading "empty string" parameter error to a wrong object ID (app registration instead of enterprise app)
 
 Skills from later topics are added as each topic is completed.
 
@@ -99,5 +104,5 @@ Maps each topic to NIST SP 800-63 and 800-53 control families, and to the SOC 2 
 ## Notes
 
 - Topic files state at the top which identity provider they use.
-- Scripts live in `scripts/`. `scim_test_server.py` (Topic 6) is a test endpoint written by Claude and run by me.
+- Scripts live in `scripts/`. `scim_test_server.py` (Topic 6) is a test endpoint written by Claude and run by me. `leaver-disable-revoke.ps1` (Topic 7) is a leaver script written by Claude and run by me, and `hr-sample.csv` is the made-up HR file. Microsoft's `CSV2SCIM.ps1` is Microsoft's and is not in this repo.
 - Org URLs, tenant names, admin names and UPNs, object IDs, tokens, secrets, keys, certificates and Terraform state are never committed. Placeholders are used instead, and screenshots are redacted.

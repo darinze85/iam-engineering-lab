@@ -1,0 +1,3 @@
+WorkerID,FirstName,LastName,WorkerStatus,UserID,FullName,WorkerType,JobTitle,StreetAddress,City,ZipCode,CountryCode,OfficePhone,CostCenter,Company,Division,Department,ManagerID
+1001,Tessa,Moreno,Active,tessa.moreno@<tenant-domain>,Tessa Moreno,Employee,Accounts Analyst,100 Main St,Atlanta,30303,US,4045550101,CC100,Lab Co,Operations,Finance,
+1002,Victor,Hale,Active,victor.hale@<tenant-domain>,Victor Hale,Employee,Systems Technician,100 Main St,Atlanta,30303,US,4045550102,CC200,Lab Co,Operations,IT,1001
