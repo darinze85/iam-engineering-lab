@@ -15,7 +15,7 @@ Everything here is lab scale: made-up users, made-up data and test applications 
 | 3 | [SAML SSO with Okta as IdP](03-saml-sso-with-okta.md) | Okta | ✅ |
 | 4 | [OAuth 2.0 and OIDC](04-oauth-2-and-oidc.md) | Okta + Entra | ✅ |
 | 5 | [Federation between Okta and Entra](05-federation-okta-entra.md) | Okta + Entra | ✅ (inbound only) |
-| 6 | SCIM provisioning | Okta + Entra | Planned |
+| 6 | [SCIM provisioning](06-scim-provisioning.md) | Okta + Entra | ✅ |
 | 7 | Joiner, mover and leaver automation | Okta + Entra | Planned |
 | 8 | RBAC and group-based access | Okta + Entra | Planned |
 | 9 | Privileged access | Okta + Entra | Planned |
@@ -68,6 +68,9 @@ These are not repeated here. Topics in this lab build on them.
 - Entra ID as an OpenID Connect identity provider in Okta, with account linking limited to one group and admins excluded, and a routing rule scoped to one user
 - Diagnosing failed federated sign-ins from the Okta System Log (token exchange 401, empty username transform, expired-password state)
 - Okta as the identity provider for an Entra guest: researched and recorded as blocked (no second domain), not built
+- SCIM 2.0 provisioning from Okta and Entra ID to a test endpoint behind a Cloudflare named tunnel: user create, update and disable and group push on both, with the request each sends compared from the endpoint's request log (the endpoint script was written by Claude and run by me)
+- Reading the request log to separate what each portal reports from what was actually sent (Okta full `PUT` versus Entra single-attribute `PATCH`, boolean versus string `active`)
+- Recorded unresolved behavior: Okta sending a `password` with Sync Password off, and a deprovisioned user staying in the group on the endpoint
 
 Skills from later topics are added as each topic is completed.
 
@@ -96,5 +99,5 @@ Maps each topic to NIST SP 800-63 and 800-53 control families, and to the SOC 2 
 ## Notes
 
 - Topic files state at the top which identity provider they use.
-- Scripts live in `scripts/` once topics need them.
+- Scripts live in `scripts/`. `scim_test_server.py` (Topic 6) is a test endpoint written by Claude and run by me.
 - Org URLs, tenant names, admin names and UPNs, object IDs, tokens, secrets, keys, certificates and Terraform state are never committed. Placeholders are used instead, and screenshots are redacted.
