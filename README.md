@@ -1,6 +1,6 @@
 # IAM engineering lab (Okta + Entra)
 
-A hands-on identity and access management lab built on two identity providers: **Okta** and **Microsoft Entra ID**. Fifteen topics, each a core IAM engineering concept, built from real configuration, with the same write-up structure as my [`entra-identity-lab`], `intune-endpoint-lab`, and the `ms-purview-lab`.
+A hands-on identity and access management lab built on two identity providers: **Okta** and **Microsoft Entra ID**. Fifteen topics, each a core IAM engineering concept, built from real configuration, with the same write-up structure as my [`entra-identity-lab`](../entra-identity-lab), `intune-endpoint-lab`, and the Purview and Defender labs.
 
 Each topic file follows the same structure: Concepts, Configuration, Verification, Troubleshooting, Takeaways. Troubleshooting records what broke, not only the happy path. Anything skipped or not verified is written down as such.
 
@@ -17,7 +17,7 @@ Everything here is lab scale: made-up users, made-up data and test applications 
 | 5 | [Federation between Okta and Entra](05-federation-okta-entra.md) | Okta + Entra | ✅ (inbound only) |
 | 6 | [SCIM provisioning](06-scim-provisioning.md) | Okta + Entra | ✅ |
 | 7 | [Joiner, mover and leaver automation](07-joiner-mover-leaver.md) | Okta + Entra | ✅ |
-| 8 | RBAC and group-based access | Okta + Entra | Planned |
+| 8 | [RBAC and group-based access](08-rbac-and-group-based-access.md) | Okta + Entra | ✅ |
 | 9 | Privileged access | Okta + Entra | Planned |
 | 10 | Non-human identities | Okta + Entra | Planned |
 | 11 | Context-aware (adaptive) access | Okta + Entra | Planned |
@@ -76,6 +76,8 @@ These are not repeated here. Topics in this lab build on them.
 - Entra API-driven inbound provisioning: a CSV as the HR source uploaded with Microsoft's sample `CSV2SCIM.ps1` using certificate authentication, with create, update and skipped (`RedundantExport`) results read from the provisioning logs
 - A leaver script (disable the account, revoke sign-in sessions) via Microsoft Graph, written by Claude and run by me, with the result checked in the audit log
 - Diagnosed a misleading "empty string" parameter error to a wrong object ID (app registration instead of enterprise app)
+- Role model (Employee, Finance, IT, Contractor) built as groups with app assignment: Okta group rules on a custom `workerType` attribute and Entra dynamic groups on department, tested with a Finance user and a Contractor
+- Found that Okta group rules do not remove manual members (a user ended up in two role groups) and that rule values match case-sensitively; used Entra's Validate Rules to show why a disabled user was excluded from a dynamic group
 
 Skills from later topics are added as each topic is completed.
 
