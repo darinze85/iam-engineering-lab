@@ -18,7 +18,7 @@ Everything here is lab scale: made-up users, made-up data and test applications 
 | 6 | [SCIM provisioning](06-scim-provisioning.md) | Okta + Entra | ✅ |
 | 7 | [Joiner, mover and leaver automation](07-joiner-mover-leaver.md) | Okta + Entra | ✅ |
 | 8 | [RBAC and group-based access](08-rbac-and-group-based-access.md) | Okta + Entra | ✅ |
-| 9 | Privileged access | Okta + Entra | Planned |
+| 9 | [Privileged access](09-privileged-access.md) | Okta (Entra PIM is in the [Entra lab](https://github.com/darinze85/entra-identity-lab/blob/main/03-privileged-identity-management.md)) | ✅ |
 | 10 | Non-human identities | Okta + Entra | Planned |
 | 11 | Context-aware (adaptive) access | Okta + Entra | Planned |
 | 12 | Identity threat detection and logging | Okta + Entra | Planned |
@@ -78,6 +78,10 @@ These are not repeated here. Topics in this lab build on them.
 - Diagnosed a misleading "empty string" parameter error to a wrong object ID (app registration instead of enterprise app)
 - Role model (Employee, Finance, IT, Contractor) built as groups with app assignment: Okta group rules on a custom `workerType` attribute and Entra dynamic groups on department, tested with a Finance user and a Contractor
 - Found that Okta group rules do not remove manual members (a user ended up in two role groups) and that rule values match case-sensitively; used Entra's Validate Rules to show why a disabled user was excluded from a dynamic group
+
+- Okta custom admin role and resource set: a delegated admin scoped to one group, the users in that group and one app, tested for what she can and cannot do, with the role and resource set changed after the first test showed no users
+- Found that a group in a resource set does not include its users, and that Select users by group makes the admin's scope follow group membership; read the resource set and binding events in the System Log
+- Recorded unresolved behavior: an unexplained resource set warning, and a Deactivate option offered after adding Manage users that was not executed
 
 Skills from later topics are added as each topic is completed.
 
