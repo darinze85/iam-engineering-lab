@@ -1,6 +1,6 @@
 # IAM engineering lab (Okta + Entra)
 
-A hands-on identity and access management lab built on two identity providers: **Okta** and **Microsoft Entra ID**. Fifteen topics, each a core IAM engineering concept, built from real configuration, with the same write-up structure as my [`entra-identity-lab`](../entra-identity-lab), [`intune-endpoint-lab`](https://github.com/darinze85/intune-endpoint-lab), and the [`ms-purview-lab`](https://github.com/darinze85/ms-purview-lab).
+A hands-on identity and access management lab built on two identity providers: **Okta** and **Microsoft Entra ID**. Fifteen topics, each a core IAM engineering concept, built from real configuration, with the same write-up structure as my [`entra-identity-lab`](https://github.com/darinze85/entra-identity-lab), [`intune-endpoint-lab`](https://github.com/darinze85/intune-endpoint-lab), and the [`ms-purview-lab`](https://github.com/darinze85/ms-purview-lab).
 
 Each topic file follows the same structure: Concepts, Configuration, Verification, Troubleshooting, Takeaways. Troubleshooting records what broke, not only the happy path. Anything skipped or not verified is written down as such.
 
