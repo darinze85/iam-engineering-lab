@@ -1,6 +1,6 @@
 # IAM engineering lab (Okta + Entra)
 
-A hands-on identity and access management lab built on two identity providers: **Okta** and **Microsoft Entra ID**. Fifteen topics, each a core IAM engineering concept, built from real configuration, with the same write-up structure as my [`entra-identity-lab`](https://github.com/darinze85/entra-identity-lab), [`intune-endpoint-lab`](https://github.com/darinze85/intune-endpoint-lab), and the [`ms-purview-lab`](https://github.com/darinze85/ms-purview-lab).
+A hands-on identity and access management lab built on two identity providers: **Okta** and **Microsoft Entra ID**. Fifteen topics, each a core IAM engineering concept, built from real configuration, with the same write-up structure as my [`entra-identity-lab`](../entra-identity-lab), `intune-endpoint-lab`, and the Purview and Defender labs.
 
 Each topic file follows the same structure: Concepts, Configuration, Verification, Troubleshooting, Takeaways. Troubleshooting records what broke, not only the happy path. Anything skipped or not verified is written down as such.
 
@@ -19,7 +19,7 @@ Everything here is lab scale: made-up users, made-up data and test applications 
 | 7 | [Joiner, mover and leaver automation](07-joiner-mover-leaver.md) | Okta + Entra | ✅ |
 | 8 | [RBAC and group-based access](08-rbac-and-group-based-access.md) | Okta + Entra | ✅ |
 | 9 | [Privileged access](09-privileged-access.md) | Okta (Entra PIM is in the [Entra lab](https://github.com/darinze85/entra-identity-lab/blob/main/03-privileged-identity-management.md)) | ✅ |
-| 10 | Non-human identities | Okta + Entra | Planned |
+| 10 | [Non-human identities](10-non-human-identities.md) | Okta + Entra | ✅ (managed identity skipped) |
 | 11 | Context-aware (adaptive) access | Okta + Entra | Planned |
 | 12 | Identity threat detection and logging | Okta + Entra | Planned |
 | 13 | Identity as code with Terraform | Okta + Entra | Planned |
@@ -83,6 +83,12 @@ These are not repeated here. Topics in this lab build on them.
 - Found that a group in a resource set does not include its users, and that Select users by group makes the admin's scope follow group membership; read the resource set and binding events in the System Log
 - Recorded unresolved behavior: an unexplained resource set warning, and a Deactivate option offered after adding Manage users that was not executed
 
+- Okta API Services app using `private_key_jwt` against the org authorization server with one API scope, tested for what it can and cannot read (users 200, apps 403), and compared with an Okta API token that inherited a Super Admin role (the same apps call returned 200)
+- Entra app registration with certificate sign-in and one Microsoft Graph application permission (admin consent on that app only), used by a credential expiry report script, with the service principal sign-in read back from the sign-in logs
+- Certificate rotation with overlap on Entra: second certificate added and proven, first deleted, first then refused (`AADSTS700027`)
+- Found that a new Okta API Services app requires DPoP by default, and diagnosed a client assertion signature failure and a burned private key (copied as JWK instead of PEM)
+- Scripts for this topic written by Claude and run by me
+
 Skills from later topics are added as each topic is completed.
 
 ## Compliance mapping (NIST and SOC 2)
@@ -110,5 +116,5 @@ Maps each topic to NIST SP 800-63 and 800-53 control families, and to the SOC 2 
 ## Notes
 
 - Topic files state at the top which identity provider they use.
-- Scripts live in `scripts/`. `scim_test_server.py` (Topic 6) is a test endpoint written by Claude and run by me. `leaver-disable-revoke.ps1` (Topic 7) is a leaver script written by Claude and run by me, and `hr-sample.csv` is the made-up HR file. Microsoft's `CSV2SCIM.ps1` is Microsoft's and is not in this repo.
+- Scripts live in `scripts/`. `scim_test_server.py` (Topic 6) is a test endpoint written by Claude and run by me. `leaver-disable-revoke.ps1` (Topic 7) is a leaver script written by Claude and run by me, and `hr-sample.csv` is the made-up HR file. `okta-service-app-test.ps1` and `entra-credential-expiry-report.ps1` (Topic 10) were written by Claude and run by me. Microsoft's `CSV2SCIM.ps1` is Microsoft's and is not in this repo.
 - Org URLs, tenant names, admin names and UPNs, object IDs, tokens, secrets, keys, certificates and Terraform state are never committed. Placeholders are used instead, and screenshots are redacted.
