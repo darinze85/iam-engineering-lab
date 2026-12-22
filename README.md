@@ -23,7 +23,7 @@ Everything here is lab scale: made-up users, made-up data and test applications 
 | 11 | Context-aware (adaptive) access | Okta + Entra | Planned |
 | 12 | Identity threat detection and logging | Okta + Entra | Planned |
 | 13 | Identity as code with Terraform | Okta + Entra | Planned |
-| 14 | API automation and access reporting | Okta + Entra | Planned |
+| 14 | [API automation and access reporting](14-api-automation-access-reporting.md) | Okta + Entra | ✅ (Okta role assignments not collected) |
 | 15 | Customer identity (CIAM) | Entra | Planned |
 
 ## Covered in the Entra identity lab
@@ -89,6 +89,12 @@ These are not repeated here. Topics in this lab build on them.
 - Found that a new Okta API Services app requires DPoP by default, and diagnosed a client assertion signature failure and a burned private key (copied as JWK instead of PEM)
 - Scripts for this topic written by Claude and run by me
 
+- Read-only access review from the APIs: an Okta REST report using an API token from a dedicated Read-only Administrator, and an Entra report using delegated Microsoft Graph read scopes, each covering users and groups, MFA enrollment, stale accounts and privileged roles, plus a script that builds one Markdown evidence report from the output
+- Found that a Read-only Administrator token cannot read Okta role assignments (HTTP 403 on both endpoints tried), changed the script to report "not collected" instead of failing, and recorded the cause as not isolated
+- Compared the Entra MFA report with the portal: the one missing user is missing from Microsoft's own report too; recorded the cause (a disabled account) as likely, not confirmed
+- Caught a wrongly assigned Super Administrator role on the reporting user before any token was created, and cleaned up afterwards (token revoked, token file and user deleted)
+- Scripts for this topic written by Claude and run by me; a redacted sample report is in `sample-output/`
+
 Skills from later topics are added as each topic is completed.
 
 ## Compliance mapping (NIST and SOC 2)
@@ -116,5 +122,5 @@ Maps each topic to NIST SP 800-63 and 800-53 control families, and to the SOC 2 
 ## Notes
 
 - Topic files state at the top which identity provider they use.
-- Scripts live in `scripts/`. `scim_test_server.py` (Topic 6) is a test endpoint written by Claude and run by me. `leaver-disable-revoke.ps1` (Topic 7) is a leaver script written by Claude and run by me, and `hr-sample.csv` is the made-up HR file. `okta-service-app-test.ps1` and `entra-credential-expiry-report.ps1` (Topic 10) were written by Claude and run by me. Microsoft's `CSV2SCIM.ps1` is Microsoft's and is not in this repo.
+- Scripts live in `scripts/`. `scim_test_server.py` (Topic 6) is a test endpoint written by Claude and run by me. `leaver-disable-revoke.ps1` (Topic 7) is a leaver script written by Claude and run by me, and `hr-sample.csv` is the made-up HR file. `okta-service-app-test.ps1` and `entra-credential-expiry-report.ps1` (Topic 10) were written by Claude and run by me. `okta-access-report.ps1`, `entra-access-report.ps1` and `access-evidence-report.ps1` (Topic 14) were written by Claude and run by me, and `sample-output/access-evidence-sample.md` is their report with every sign-in name replaced. Microsoft's `CSV2SCIM.ps1` is Microsoft's and is not in this repo.
 - Org URLs, tenant names, admin names and UPNs, object IDs, tokens, secrets, keys, certificates and Terraform state are never committed. Placeholders are used instead, and screenshots are redacted.
