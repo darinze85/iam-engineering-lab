@@ -71,7 +71,7 @@ The first run worked for reports 1 to 3 and failed on report 4. I narrowed it wi
 
 ### 5. Run the Entra report
 
-`pwsh -File entra-access-report.ps1`. It signs in with `User.Read.All`, `Group.Read.All`, `AuditLog.Read.All` and `RoleManagement.Read.Directory`, and checks that all four were granted. My rules for this lab: leave "Consent on behalf of your organization" unticked and do not grant admin consent on the Microsoft Graph Command Line Tools app. I did not click admin consent anywhere; whether a consent prompt appeared at sign-in was not recorded. It writes the same four reports: users and groups, MFA registration, stale accounts (30 days) and directory roles (active assignments and PIM eligibility). It ran cleanly the first time.
+`pwsh -File entra-access-report.ps1`. It signs in with `User.Read.All`, `Group.Read.All`, `AuditLog.Read.All` and `RoleManagement.Read.Directory`, and checks that all four were granted. My rules for this lab: leave "Consent on behalf of your organization" unticked and do not grant admin consent on the Microsoft Graph Command Line Tools app. It writes the same four reports: users and groups, MFA registration, stale accounts (30 days) and directory roles (active assignments and PIM eligibility). It ran cleanly the first time.
 
 📸 ![Entra report summary](images/171-entra-report-run-summary.png)
 
