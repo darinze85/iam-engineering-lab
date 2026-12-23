@@ -35,11 +35,10 @@ These are not repeated here. Topics in this lab build on them.
 | Authentication methods | Done |
 | External identities / B2B guest | Done |
 | PIM | Done |
-| Cloudflare Access with OIDC SSO | Remaining in Entra lab |
-| SAML SSO (Entra as IdP) | Remaining in Entra lab |
-| Identity Protection | Remaining in Entra lab |
-| Identity governance (access reviews, entitlement management) | Remaining in Entra lab |
-| Hybrid identity | Remaining in Entra lab |
+| Cloudflare Access with OIDC SSO | Done |
+| SAML SSO (Entra as IdP) | Done |
+| Identity Protection | Done |
+| Identity governance (access reviews, entitlement management) | Done |
 
 ## Environment
 
