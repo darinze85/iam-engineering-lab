@@ -139,12 +139,9 @@ Okta counts were not compared with the Admin Console. In Entra I did not compare
 - **Okta counts were not compared with the Admin Console.** Entra was compared only for the one missing MFA row.
 - **Disabled accounts count as stale** in my Entra report. That is a choice in the script, not a finding. A disabled account is arguably not a risk.
 - **Blank role names on two service principal rows** (see Troubleshooting).
-- **Whether a consent prompt appeared** at the Entra sign-in was not recorded. The script confirmed all four scopes were granted. The personal consent to the Microsoft Graph Command Line Tools app stays in place.
-- **Cached Graph sign-in:** `Disconnect-MgGraph` in a fresh session printed "No application to sign out from". I did not confirm whether a cached sign-in remains on my Mac.
 - **Okta factor coverage:** the report reads factors per user. I did not check whether every authenticator type, including a passkey, shows up there compared with the console.
 - **Scale and rate limits:** both scripts call per-user endpoints (one call per user for Okta factors and roles). With ten users this is fine. I did not test rate limits or large orgs.
 - **Not scheduled:** the reports run when I run them. No alerting, no comparison between runs.
-- **The scripts were not tested before the first real run.** The Okta one failed once, as above.
 
 ---
 
