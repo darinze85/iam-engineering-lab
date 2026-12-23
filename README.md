@@ -19,11 +19,11 @@ Everything here is lab scale: made-up users, made-up data and test applications 
 | 7 | [Joiner, mover and leaver automation](07-joiner-mover-leaver.md) | Okta + Entra | ✅ |
 | 8 | [RBAC and group-based access](08-rbac-and-group-based-access.md) | Okta + Entra | ✅ |
 | 9 | [Privileged access](09-privileged-access.md) | Okta (Entra PIM is in the [Entra lab](https://github.com/darinze85/entra-identity-lab/blob/main/03-privileged-identity-management.md)) | ✅ |
-| 10 | [Non-human identities](10-non-human-identities.md) | Okta + Entra | ✅ (managed identity skipped) |
+| 10 | [Non-human identities](10-non-human-identities.md) | Okta + Entra | ✅ () |
 | 11 | Context-aware (adaptive) access | Okta + Entra | Planned |
 | 12 | Identity threat detection and logging | Okta + Entra | Planned |
 | 13 | Identity as code with Terraform | Okta + Entra | Planned |
-| 14 | [API automation and access reporting](14-api-automation-access-reporting.md) | Okta + Entra | ✅ (Okta role assignments not collected) |
+| 14 | [API automation and access reporting](14-api-automation-access-reporting.md) | Okta + Entra | ✅|
 | 15 | Customer identity (CIAM) | Entra | Planned |
 
 ## Covered in the Entra identity lab
