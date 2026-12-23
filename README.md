@@ -14,12 +14,12 @@ Everything here is lab scale: made-up users, made-up data and test applications 
 | 2 | [Authentication policies and MFA](02-authentication-policies-and-mfa.md) | Okta (Entra for comparison) | ✅ |
 | 3 | [SAML SSO with Okta as IdP](03-saml-sso-with-okta.md) | Okta | ✅ |
 | 4 | [OAuth 2.0 and OIDC](04-oauth-2-and-oidc.md) | Okta + Entra | ✅ |
-| 5 | [Federation between Okta and Entra](05-federation-okta-entra.md) | Okta + Entra | ✅ (inbound only) |
+| 5 | [Federation between Okta and Entra](05-federation-okta-entra.md) | Okta + Entra | ✅ |
 | 6 | [SCIM provisioning](06-scim-provisioning.md) | Okta + Entra | ✅ |
 | 7 | [Joiner, mover and leaver automation](07-joiner-mover-leaver.md) | Okta + Entra | ✅ |
 | 8 | [RBAC and group-based access](08-rbac-and-group-based-access.md) | Okta + Entra | ✅ |
 | 9 | [Privileged access](09-privileged-access.md) | Okta (Entra PIM is in the [Entra lab](https://github.com/darinze85/entra-identity-lab/blob/main/03-privileged-identity-management.md)) | ✅ |
-| 10 | [Non-human identities](10-non-human-identities.md) | Okta + Entra | ✅ () |
+| 10 | [Non-human identities](10-non-human-identities.md) | Okta + Entra | ✅ |
 | 11 | Context-aware (adaptive) access | Okta + Entra | Planned |
 | 12 | Identity threat detection and logging | Okta + Entra | Planned |
 | 13 | Identity as code with Terraform | Okta + Entra | Planned |
