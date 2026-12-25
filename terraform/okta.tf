@@ -28,7 +28,7 @@ resource "okta_policy_password" "tf_test" {
   email_recovery    = "INACTIVE"
   question_recovery = "INACTIVE"
   groups_included        = [okta_group.tf_test.id]
-  password_min_length    = 12
+  password_min_length    = 14
   password_history_count = 4
 }
 
