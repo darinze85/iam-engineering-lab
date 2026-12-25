@@ -22,7 +22,7 @@ Everything here is lab scale: made-up users, made-up data and test applications 
 | 10 | [Non-human identities](10-non-human-identities.md) | Okta + Entra | ✅ |
 | 11 | Context-aware (adaptive) access | Okta + Entra | Planned |
 | 12 | Identity threat detection and logging | Okta + Entra | Planned |
-| 13 | Identity as code with Terraform | Okta + Entra | Planned |
+| 13 | [Identity as code with Terraform](13-identity-as-code-terraform.md) | Okta + Entra | ✅ |
 | 14 | [API automation and access reporting](14-api-automation-access-reporting.md) | Okta + Entra | ✅|
 | 15 | Customer identity (CIAM) | Entra | Planned |
 
