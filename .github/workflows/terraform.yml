@@ -5,8 +5,10 @@
 # - Apply runs on pushes to main and waits for approval of the "production" environment.
 # - Entra authenticates with OIDC (no client secret in GitHub). Okta uses an API token
 #   stored as a repository secret. State lives in HCP Terraform; nothing is stored here.
-# - -concise hides the per-resource progress lines (which contain object IDs) because
-#   this repository is public and Actions logs are public.
+# - This repository is public, so Actions logs are public. Terraform prints object IDs in
+#   its output, and this Terraform version has no flag to hide them, so each plan/apply
+#   output is passed through sed, which replaces UUIDs and Okta-style IDs with placeholders.
+#   GitHub also masks the values of the repository secrets automatically.
 
 name: terraform
 
@@ -14,11 +16,13 @@ on:
   pull_request:
     paths:
       - "terraform/**"
+      - ".github/workflows/terraform.yml"
   push:
     branches:
       - main
     paths:
       - "terraform/**"
+      - ".github/workflows/terraform.yml"
 
 permissions:
   contents: read
@@ -59,7 +63,11 @@ jobs:
         run: terraform init -input=false -no-color
 
       - name: Terraform plan
-        run: terraform plan -input=false -no-color -concise -lock-timeout=120s
+        run: |
+          set -o pipefail
+          terraform plan -input=false -no-color -lock-timeout=120s 2>&1 | sed -E \
+            -e 's/[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}/<uuid>/g' \
+            -e 's/\b0[0-9a-z]{2}[0-9A-Za-z]{17}\b/<okta-id>/g'
 
   apply:
     if: github.event_name == 'push'
@@ -79,4 +87,8 @@ jobs:
         run: terraform init -input=false -no-color
 
       - name: Terraform apply
-        run: terraform apply -input=false -no-color -concise -auto-approve -lock-timeout=120s
+        run: |
+          set -o pipefail
+          terraform apply -input=false -no-color -auto-approve -lock-timeout=120s 2>&1 | sed -E \
+            -e 's/[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}/<uuid>/g' \
+            -e 's/\b0[0-9a-z]{2}[0-9A-Za-z]{17}\b/<okta-id>/g'
