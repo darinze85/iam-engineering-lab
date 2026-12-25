@@ -1,0 +1,24 @@
+# Terraform local files. State can hold secrets and must never be committed.
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+
+# Variable files often hold secrets.
+*.tfvars
+*.tfvars.json
+
+# Local overrides and CLI config.
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+
+# Local credential files.
+.env
+*.env
+
+# NOTE: .terraform.lock.hcl is NOT ignored. It pins provider versions and is committed.

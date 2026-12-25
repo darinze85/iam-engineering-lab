@@ -1,0 +1,82 @@
+# Terraform plan on pull request, apply on merge to main (after approval).
+# Written by Claude for the iam-engineering-lab Topic 13; run by GitHub Actions.
+#
+# - Plan runs on pull requests from this repository only (fork PRs get no secrets).
+# - Apply runs on pushes to main and waits for approval of the "production" environment.
+# - Entra authenticates with OIDC (no client secret in GitHub). Okta uses an API token
+#   stored as a repository secret. State lives in HCP Terraform; nothing is stored here.
+# - -concise hides the per-resource progress lines (which contain object IDs) because
+#   this repository is public and Actions logs are public.
+
+name: terraform
+
+on:
+  pull_request:
+    paths:
+      - "terraform/**"
+  push:
+    branches:
+      - main
+    paths:
+      - "terraform/**"
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: terraform
+  cancel-in-progress: false
+
+env:
+  TF_IN_AUTOMATION: "true"
+  ARM_USE_OIDC: "true"
+  ARM_CLIENT_ID: ${{ secrets.ARM_CLIENT_ID }}
+  ARM_TENANT_ID: ${{ secrets.ARM_TENANT_ID }}
+  OKTA_ORG_NAME: ${{ secrets.OKTA_ORG_NAME }}
+  OKTA_BASE_URL: okta.com
+  OKTA_API_TOKEN: ${{ secrets.OKTA_API_TOKEN }}
+
+defaults:
+  run:
+    working-directory: terraform
+
+jobs:
+  plan:
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.17.3"
+          cli_config_credentials_token: ${{ secrets.TF_API_TOKEN }}
+          terraform_wrapper: false
+
+      - name: Terraform init
+        run: terraform init -input=false -no-color
+
+      - name: Terraform plan
+        run: terraform plan -input=false -no-color -concise -lock-timeout=120s
+
+  apply:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.17.3"
+          cli_config_credentials_token: ${{ secrets.TF_API_TOKEN }}
+          terraform_wrapper: false
+
+      - name: Terraform init
+        run: terraform init -input=false -no-color
+
+      - name: Terraform apply
+        run: terraform apply -input=false -no-color -concise -auto-approve -lock-timeout=120s
