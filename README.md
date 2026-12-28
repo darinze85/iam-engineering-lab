@@ -1,6 +1,6 @@
 # IAM engineering lab (Okta + Entra)
 
-A hands-on identity and access management lab built on two identity providers: **Okta** and **Microsoft Entra ID**. Fifteen topics, each a core IAM engineering concept, built from real configuration, with the same write-up structure as my [`entra-identity-lab`](../entra-identity-lab), `intune-endpoint-lab`, and the Purview and Defender labs.
+A hands-on identity and access management lab built on two identity providers: **Okta** and **Microsoft Entra ID**. Twelve topics, each a core IAM engineering concept, built from real configuration, with the same write-up structure as my [`entra-identity-lab`](../entra-identity-lab), `intune-endpoint-lab`, and the Purview and Defender labs.
 
 Each topic file follows the same structure: Concepts, Configuration, Verification, Troubleshooting, Takeaways. Troubleshooting records what broke, not only the happy path. Anything skipped or not verified is written down as such.
 
@@ -20,11 +20,8 @@ Everything here is lab scale: made-up users, made-up data and test applications 
 | 8 | [RBAC and group-based access](08-rbac-and-group-based-access.md) | Okta + Entra | ✅ |
 | 9 | [Privileged access](09-privileged-access.md) | Okta (Entra PIM is in the [Entra lab](https://github.com/darinze85/entra-identity-lab/blob/main/03-privileged-identity-management.md)) | ✅ |
 | 10 | [Non-human identities](10-non-human-identities.md) | Okta + Entra | ✅ |
-| 11 | Context-aware (adaptive) access | Okta + Entra | Planned |
-| 12 | Identity threat detection and logging | Okta + Entra | Planned |
-| 13 | [Identity as code with Terraform](13-identity-as-code-terraform.md) | Okta + Entra | ✅ |
-| 14 | [API automation and access reporting](14-api-automation-access-reporting.md) | Okta + Entra | ✅|
-| 15 | Customer identity (CIAM) | Entra | Planned |
+| 11 | [Identity as code with Terraform](11-identity-as-code-terraform.md) | Okta + Entra | ✅ |
+| 12 | [API automation and access reporting](12-api-automation-access-reporting.md) | Okta + Entra | ✅ |
 
 ## Covered in the Entra identity lab
 
@@ -52,7 +49,7 @@ These are not repeated here. Topics in this lab build on them.
 | Admin workstation | MacBook (zsh, PowerShell, Microsoft Graph PowerShell SDK, Terraform, Postman or curl) |
 | Portals | Okta Admin Console, Entra admin center, Microsoft Graph |
 
-## Skills demonstrated so far
+## Skills demonstrated
 
 - Okta org setup on the Integrator Free Plan, Universal Directory and custom profile attributes
 - Admin MFA, break-glass admin design and testing
@@ -94,11 +91,15 @@ These are not repeated here. Topics in this lab build on them.
 - Caught a wrongly assigned Super Administrator role on the reporting user before any token was created, and cleaned up afterwards (token revoked, token file and user deleted)
 - Scripts for this topic written by Claude and run by me; a redacted sample report is in `sample-output/`
 
-Skills from later topics are added as each topic is completed.
+- Managed Okta and Entra objects as code with Terraform (an Okta group, bookmark app, password policy and rule; an Entra group, app registration and report-only Conditional Access policy), with remote state in HCP Terraform and no state or secrets committed
+- Ran plan and apply through GitHub Actions: plan on a pull request, apply after merge behind an approval on a `production` environment, Entra signing in with OIDC (no client secret in GitHub), and plan output filtered because the repo's logs are public
+- Detected and reverted configuration drift made in the Okta and Entra portals, and changed a password policy through a pull request end to end
+- Recorded unresolved behavior: the Okta password policy create returned a bare 400 and worked only with the recovery settings set to INACTIVE (reason not confirmed)
+- Terraform files and workflow written by Claude, placed and run by me
 
 ## Compliance mapping (NIST and SOC 2)
 
-Maps each topic to NIST SP 800-63 and 800-53 control families, and to the SOC 2 access criteria the evidence would support. It is a planning map: it shows what each topic's evidence could support, not a claim of compliance. Rows stay "Planned" until the topic is done.
+Maps each topic to NIST SP 800-63 and 800-53 control families, and to the SOC 2 access criteria the evidence would support. It is a planning map: it shows what each topic's evidence could support, not a claim of compliance.
 
 | # | Topic | NIST 800-63 | NIST 800-53 families | SOC 2 criteria |
 |---|---|---|---|---|
@@ -112,14 +113,11 @@ Maps each topic to NIST SP 800-63 and 800-53 control families, and to the SOC 2 
 | 8 | RBAC and group-based access | Authorization | AC-2, AC-3, AC-6 | CC6.1, CC6.3 |
 | 9 | Privileged access | Authenticator and session assurance | AC-5, AC-6, IA | CC6.1, CC6.3 |
 | 10 | Non-human identities | Authenticator management | IA-5, AC | CC6.1 |
-| 11 | Context-aware access | Session and risk-based access | AC-17, IA | CC6.1, CC6.6 |
-| 12 | Threat detection and logging | n/a | AU, SI-4 | CC7.2 |
-| 13 | Identity as code | Configuration management | CM, AC | CC8.1 |
-| 14 | API automation and access reporting | n/a | AC-2, AU | CC6.2, CC6.3, CC7.2 |
-| 15 | Customer identity (CIAM) | Account and authenticator lifecycle | IA, AC | CC6.1 |
+| 11 | Identity as code | Configuration management | CM, AC | CC8.1 |
+| 12 | API automation and access reporting | n/a | AC-2, AU | CC6.2, CC6.3, CC7.2 |
 
 ## Notes
 
 - Topic files state at the top which identity provider they use.
-- Scripts live in `scripts/`. `scim_test_server.py` (Topic 6) is a test endpoint written by Claude and run by me. `leaver-disable-revoke.ps1` (Topic 7) is a leaver script written by Claude and run by me, and `hr-sample.csv` is the made-up HR file. `okta-service-app-test.ps1` and `entra-credential-expiry-report.ps1` (Topic 10) were written by Claude and run by me. `okta-access-report.ps1`, `entra-access-report.ps1` and `access-evidence-report.ps1` (Topic 14) were written by Claude and run by me, and `sample-output/access-evidence-sample.md` is their report with every sign-in name replaced. Microsoft's `CSV2SCIM.ps1` is Microsoft's and is not in this repo.
+- Scripts live in `scripts/`. `scim_test_server.py` (Topic 6) is a test endpoint written by Claude and run by me. `leaver-disable-revoke.ps1` (Topic 7) is a leaver script written by Claude and run by me, and `hr-sample.csv` is the made-up HR file. `okta-service-app-test.ps1` and `entra-credential-expiry-report.ps1` (Topic 10) were written by Claude and run by me. `okta-access-report.ps1`, `entra-access-report.ps1` and `access-evidence-report.ps1` (Topic 12) were written by Claude and run by me, and `sample-output/access-evidence-sample.md` is their report with every sign-in name replaced. The Terraform files in `terraform/` and `.github/workflows/terraform.yml` (Topic 11) were written by Claude and placed and run by me. Microsoft's `CSV2SCIM.ps1` is Microsoft's and is not in this repo.
 - Org URLs, tenant names, admin names and UPNs, object IDs, tokens, secrets, keys, certificates and Terraform state are never committed. Placeholders are used instead, and screenshots are redacted.

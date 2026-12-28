@@ -61,7 +61,7 @@ Nine steps. 📸 marks a screenshot that is in this repo.
 
 ### 4. Compare with an API token
 
-Created `NHI-Demo-Token` under **Security > API > Tokens**. I chose **Any IP** (no network restriction; network zones are Topic 11). The Tokens list shows the token's role. Called the same apps API with it, then revoked it. The token was held in a shell variable only, never written to a file, and the variable and clipboard were cleared afterwards.
+Created `NHI-Demo-Token` under **Security > API > Tokens**. I chose **Any IP** (no network restriction). The Tokens list shows the token's role. Called the same apps API with it, then revoked it. The token was held in a shell variable only, never written to a file, and the variable and clipboard were cleared afterwards.
 
 📸 ![Tokens list showing the Super Admin role](images/161-okta-api-token-super-admin-role.png)
 
@@ -164,7 +164,7 @@ Searched this repo's files for `BEGIN ... PRIVATE KEY`, `SSWS` followed by a tok
 - **The signature failure:** the key mismatch is the likely cause, not a proven one.
 - **DPoP is off.** I turned it off to use plain bearer tokens. DPoP ties a token to a key, so it is the safer setting. I did not check whether the default applies to every new API Services app in the org.
 - **Okta app role:** the role assignment and the app's settings page are not in a screenshot, and I did not test what the app could do beyond the two API calls.
-- **API token network restriction:** created with Any IP. Zones are Topic 11.
+- **API token network restriction:** created with Any IP. Network zones were not configured in this lab.
 - **Failed sign-in not checked:** I did not look for the refused certificate 1 attempt in the sign-in logs.
 - **Report is manual:** the expiry report is a script I run, not an alert. I did not schedule it.
 - **Certificate expiry:** the lab certificates are valid for 90 days. Certificate 2 is still on the app until the lab is cleaned up.
